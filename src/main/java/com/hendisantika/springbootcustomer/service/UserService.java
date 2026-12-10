@@ -2,7 +2,8 @@ package com.hendisantika.springbootcustomer.service;
 
 import com.hendisantika.springbootcustomer.model.User;
 import com.hendisantika.springbootcustomer.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 /**
@@ -15,11 +16,16 @@ import org.springframework.stereotype.Service;
  * Time: 06.12
  */
 @Service
+@RequiredArgsConstructor
 public class UserService {
-    @Autowired
-    private UserRepository userRepository;
+
+    private final UserRepository userRepository;
+
+    private final PasswordEncoder passwordEncoder;
 
     public void create(User user) {
+        // never store raw passwords
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);
     }
 }

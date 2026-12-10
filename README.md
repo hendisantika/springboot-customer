@@ -14,7 +14,7 @@ generate reports with JasperReports.
 |------------------|----------------------------------------------------|
 | Java             | 25 (Temurin / Corretto)                            |
 | Spring Boot      | 4.2.0 (Web MVC, Data JPA, Security)                |
-| Security         | Spring Security 7 + JWT (JJWT 0.13.0, HS512)       |
+| Security         | Spring Security 7 + JWT (JJWT 0.13.0, HS512), BCrypt |
 | API docs         | springdoc-openapi 3.2.1 (Swagger UI)               |
 | Database         | MySQL 8 (runtime), H2 in-memory (tests)            |
 | Reporting        | JasperReports 7.1.1                                |
@@ -62,7 +62,8 @@ Tests use an H2 in-memory database (`src/test/resources/application.properties`)
 | PUT    | `/api/customers/updateUser` | ✅    | Update a customer              |
 | DELETE | `/api/customers/{id}`       | ✅    | Delete a customer              |
 
-Demo users (in-memory, see `MyUserDetailsService`): `hendisantika` and `pk`.
+Demo users (in-memory, see `MyUserDetailsService`): `hendisantika` / `admin` and `pk` / `pk`.
+Passwords are verified with BCrypt, and passwords sent to `/register` are stored as BCrypt hashes.
 
 ```shell
 # 1. Get a token

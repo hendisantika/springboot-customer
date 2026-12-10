@@ -13,6 +13,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -36,22 +37,11 @@ public class WebSecurityConfig {
 
     private final JwtRequestFilter jwtRequestFilter;
 
-    // NOTE: kept from the original demo - accepts any password for a known user.
-    // Replace with BCryptPasswordEncoder for real usage.
+    // static so the encoder can be created without this configuration class,
+    // avoiding a cycle: WebSecurityConfig -> JwtRequestFilter -> MyUserDetailsService -> PasswordEncoder
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new PasswordEncoder() {
-
-            @Override
-            public boolean matches(CharSequence rawPassword, String encodedPassword) {
-                return true;
-            }
-
-            @Override
-            public String encode(CharSequence charSequence) {
-                return charSequence.toString();
-            }
-        };
+    public static PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 
     // configure AuthenticationManager so that it knows from where to load

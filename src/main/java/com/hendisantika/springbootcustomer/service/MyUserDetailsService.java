@@ -5,10 +5,13 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
+import java.util.Locale;
+import java.util.Map;
 
 /**
  * Created by IntelliJ IDEA.
@@ -23,21 +26,29 @@ import java.util.Collections;
 @Transactional
 public class MyUserDetailsService implements UserDetailsService {
 
+    // demo users: username -> BCrypt hash, hashed once at startup (BCrypt is intentionally slow)
+    private final Map<String, String> passwords;
+
+    private final Map<String, String> roles = Map.of(
+            "pk", "User",
+            "hendisantika", "Admin");
+
+    public MyUserDetailsService(PasswordEncoder passwordEncoder) {
+        this.passwords = Map.of(
+                "pk", passwordEncoder.encode("pk"),
+                "hendisantika", passwordEncoder.encode("admin"));
+    }
+
     // to fetch user details from the db..
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-
-        if ("pk".equalsIgnoreCase(username)) {
-
-            return new User("pk", "pk", Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + "User")));
-        } else if ("hendisantika".equalsIgnoreCase(username)) {
-
-            return new User("hendisantika", "admin",
-                    Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + "Admin")));
-        } else {
+        String key = username == null ? "" : username.toLowerCase(Locale.ROOT);
+        String password = passwords.get(key);
+        if (password == null) {
             throw new UsernameNotFoundException("no user found");
         }
-
+        return new User(key, password,
+                Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + roles.get(key))));
     }
 
 }
