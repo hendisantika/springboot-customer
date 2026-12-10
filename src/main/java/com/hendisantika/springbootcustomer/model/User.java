@@ -3,6 +3,7 @@ package com.hendisantika.springbootcustomer.model;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -37,6 +38,7 @@ public class User {
     @Column(nullable = false, unique = true)
     private String username;
 
+    @ToString.Exclude
     private String password;
 
     private String role;

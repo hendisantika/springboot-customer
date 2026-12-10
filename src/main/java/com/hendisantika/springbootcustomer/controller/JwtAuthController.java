@@ -42,7 +42,8 @@ public class JwtAuthController {
     @PostMapping(value = "/authenticate")
     public ResponseEntity<?> createAuthenticationToken(@RequestBody JwtRequest authenticationRequest) throws Exception {
 
-        log.info(authenticationRequest.toString());
+        // never log the raw password
+        log.info("Authentication request for user '{}'", authenticationRequest.getUsername());
         authenticate(authenticationRequest.getUsername(), authenticationRequest.getPassword());
 
         final UserDetails userDetails = userDetailsService

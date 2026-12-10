@@ -3,6 +3,7 @@ package com.hendisantika.springbootcustomer.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 /**
  * Created by IntelliJ IDEA.
@@ -18,5 +19,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class JwtRequest {
     private String username;
+    @ToString.Exclude
     private String password;
 }
