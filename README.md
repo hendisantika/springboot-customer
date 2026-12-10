@@ -3,7 +3,7 @@
 [![Java CI with Maven](https://github.com/hendisantika/springboot-customer/actions/workflows/maven.yml/badge.svg)](https://github.com/hendisantika/springboot-customer/actions/workflows/maven.yml)
 ![Java](https://img.shields.io/badge/Java-25-orange?logo=openjdk)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot)
-![Maven](https://img.shields.io/badge/Maven-3.9.16-C71A36?logo=apachemaven)
+![Maven](https://img.shields.io/badge/Maven-3.10.3-C71A36?logo=apachemaven)
 
 Customer management REST API built with Spring Boot, secured with JWT, documented with OpenAPI (Swagger UI) and able to
 generate reports with JasperReports.
@@ -18,7 +18,7 @@ generate reports with JasperReports.
 | API docs         | springdoc-openapi 3.2.1 (Swagger UI)               |
 | Database         | MySQL 8 (runtime), H2 in-memory (tests)            |
 | Reporting        | JasperReports 7.1.1                                |
-| Build            | Maven 3.9.16 via Maven Wrapper                     |
+| Build            | Maven 3.10.3 via Maven Wrapper                     |
 | Quality          | JaCoCo, SonarQube scanner                          |
 
 ## Prerequisites
