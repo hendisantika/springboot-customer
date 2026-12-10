@@ -62,8 +62,17 @@ Tests use an H2 in-memory database (`src/test/resources/application.properties`)
 | PUT    | `/api/customers/updateUser` | ✅    | Update a customer              |
 | DELETE | `/api/customers/{id}`       | ✅    | Delete a customer              |
 
-Demo users (in-memory, see `MyUserDetailsService`): `hendisantika` / `admin` and `pk` / `pk`.
-Passwords are verified with BCrypt, and passwords sent to `/register` are stored as BCrypt hashes.
+Users are loaded from the `users` table. On startup `DemoUserInitializer` seeds two demo users if they don't exist:
+`hendisantika` / `admin` (role `Admin`) and `pk` / `pk` (role `User`).
+
+Users created via `/register` can log in right away. Passwords are stored as BCrypt hashes, usernames must be unique
+(case-insensitive), and self-registered users always get role `User`.
+
+```shell
+curl -s -X POST http://localhost:8080/register \
+  -H 'Content-Type: application/json' \
+  -d '{"firstname":"John","lastname":"Doe","username":"john","password":"secret"}'
+```
 
 ```shell
 # 1. Get a token
